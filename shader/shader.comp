@@ -3,12 +3,24 @@
 // The execution structure
 layout (local_size_x = 1) in;
 
-// The buffers are provided via the tensors
-layout(binding = 0) buffer bufA { float a[]; };
-layout(binding = 1) buffer bufB { float b[]; };
-layout(binding = 2) buffer bufOut { float o[]; };
+// The buffers are provided via the images and tensors
+layout(set = 0, binding = 0, rgba32f) readonly uniform image2D inImage; //3x3
+layout(binding = 1) buffer bufA { float a[]; }; //1x3
+layout(binding = 2) buffer bufB { float b[]; }; //1x3
+layout(binding = 3) buffer bufOut { float o[]; };
 
 void main() {
+    // sum image columns and add that to the product of the vector
     uint index = gl_GlobalInvocationID.x;
-    o[index] = a[index] * b[index];
+
+    ivec2 size = imageSize(inImage);
+    // sum of the corresponding image column
+    float sum = 0.0;
+    for (int i=0; i<3; ++i) {
+        sum = sum + imageLoad(inImage, ivec2(index, i)).x;
+    }
+
+    // multiply the tensor values and add the column sum
+    o[index] = (a[index] * b[index]) + sum;
+
 }

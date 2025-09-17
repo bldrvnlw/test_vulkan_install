@@ -33,3 +33,5 @@ endif()
 
 add_subdirectory(shader)
 add_subdirectory(src)
+
+add_dependencies(my_vulkan_app compile_shaders)
