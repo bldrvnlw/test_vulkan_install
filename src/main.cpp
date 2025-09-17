@@ -20,13 +20,14 @@ main()
   unsigned int img_height = 3;
   unsigned int img_width_padded = 8;
   unsigned int img_padding = img_width_padded - img_width;
-  // Add a 3x3 single component image to the test - pad to 8x3 for correct functioning
+  // Add a 3x3 single component image to the test - pad ad directed by img_padding
   std::vector<float> vec;
   for (auto i = 0; i < img_width * img_height; ++i) {
       for (auto j = 0; j < num_comp; ++j) // 4 component values
           vec.push_back(float(i));
-      if (i % 3 == 2) {
-          // pad to 8 wide
+      // Are we at the end of a row
+      if (i % img_width == img_width - 1) {
+          // pad as necessary
           for (auto k = 0; k < img_padding; ++k) {
               for (auto j = 0; j < num_comp; ++j)
                   vec.push_back(0.0);
