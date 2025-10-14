@@ -1,5 +1,5 @@
 #version 450
-
+#extension GL_EXT_scalar_block_layout : enable
 // The execution structure
 layout (local_size_x = 1) in;
 
@@ -9,6 +9,10 @@ layout(binding = 1) buffer bufA { float a[]; }; //1x3
 layout(binding = 2) buffer bufB { float b[]; }; //1x3
 layout(binding = 3) buffer imageDims { uint dims[]; }; //1x2
 layout(binding = 4) buffer bufOut { float o[]; };
+layout(std430, binding = 5 ) uniform iter_vals {
+  vec2 arr;
+  int plus;
+} iv;
 
 void main() {
     // sum image columns and add that to the product of the vector
@@ -23,6 +27,7 @@ void main() {
     }
 
     // multiply the tensor values and add the column sum
-    o[index] = (a[index] * b[index]) + sum;
+    //o[index] = (a[index] * b[index]) + sum;
+    o[index] = iv.plus;
 
 }
