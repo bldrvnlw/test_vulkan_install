@@ -1,7 +1,7 @@
-diff --git a/Memory.hpp b/Memory.hpp
+diff --git a/src/include/kompute/Memory.hpp b/src/include/kompute/Memory.hpp
 index f952acb..63ae70f 100644
---- a/Memory.hpp
-+++ b/Memory.hpp
+--- a/src/include/kompute/Memory.hpp
++++ b/src/include/kompute/Memory.hpp
 @@ -222,6 +222,13 @@ namespace kp {
  
      vk::DescriptorType getDescriptorType() { return mDescriptorType; }
